@@ -1,0 +1,12 @@
+<svg width="600" height="420" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="420" rx="40" fill="#122033"/>
+<circle cx="300" cy="150" r="68" fill="#F2C6A0"/>
+<path d="M242 136C246 100 272 78 300 78C328 78 354 100 358 136" fill="#0E1726"/>
+<path d="M178 362C178 289 233 236 300 236C367 236 422 289 422 362V380H178V362Z" fill="#34D399"/>
+<rect x="168" y="256" width="64" height="18" rx="9" fill="#8B5CF6"/>
+<rect x="368" y="256" width="64" height="18" rx="9" fill="#8B5CF6"/>
+<rect x="110" y="250" width="24" height="30" rx="8" fill="#C7D2FE"/>
+<rect x="466" y="250" width="24" height="30" rx="8" fill="#C7D2FE"/>
+<rect x="132" y="260" width="336" height="10" rx="5" fill="#E5E7EB"/>
+<text x="300" y="405" text-anchor="middle" fill="#EAF4FF" font-family="Arial, sans-serif" font-size="26" font-weight="700">Strength Coach</text>
+</svg>
