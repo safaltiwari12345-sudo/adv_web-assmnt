@@ -10,7 +10,7 @@ const BASE_PATH = __DIR__ . '/..';
 const DB_PATH = BASE_PATH . '/data/gym-management.sqlite';
 const SCHEMA_PATH = BASE_PATH . '/database/schema.sql';
 const APP_NAME = 'PulseFit Gym Management System';
-const DB_SCHEMA_VERSION = 1;
+const DB_SCHEMA_VERSION = 2;
 const DEFAULT_STAFF_PASSWORD = 'Admin123!';
 
 date_default_timezone_set('Australia/Perth');
