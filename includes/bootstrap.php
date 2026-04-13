@@ -7,56 +7,101 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 const BASE_PATH = __DIR__ . '/..';
-const DB_PATH = BASE_PATH . '/data/gym-management.sqlite';
+const DB_HOST = '127.0.0.1';
+const DB_PORT = 3306;
+const DB_NAME = 'pulsefit_gym';
+const DB_USER = 'pulsefit';
+const DB_PASS = 'pulsefit123';
 const SCHEMA_PATH = BASE_PATH . '/database/schema.sql';
 const APP_NAME = 'PulseFit Gym Management System';
-const DB_SCHEMA_VERSION = 2;
 const DEFAULT_STAFF_PASSWORD = 'Admin123!';
 
 date_default_timezone_set('Australia/Perth');
 
-ensureDataDirectory();
 ensureDatabase();
 
 if (! isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-function ensureDataDirectory(): void
+function mysqlDsn(?string $database = DB_NAME): string
 {
-    $directory = dirname(DB_PATH);
+    $dsn = 'mysql:host=' . databaseHost() . ';port=' . databasePort() . ';charset=utf8mb4';
 
-    if (! is_dir($directory)) {
-        mkdir($directory, 0775, true);
+    if ($database !== null) {
+        $dsn .= ';dbname=' . $database;
     }
+
+    return $dsn;
 }
 
-function createPdoConnection(): PDO
+function createPdoConnection(?string $database = DB_NAME): PDO
 {
-    $pdo = new PDO('sqlite:' . DB_PATH);
+    $pdo = new PDO(mysqlDsn($database), databaseUser(), databasePassword());
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-    $pdo->exec('PRAGMA foreign_keys = ON');
+    $pdo->exec("SET time_zone = '+08:00'");
 
     return $pdo;
 }
 
+function envValue(string $key, string $default): string
+{
+    $value = getenv($key);
+
+    if ($value === false || $value === '') {
+        return $default;
+    }
+
+    return $value;
+}
+
+function databaseHost(): string
+{
+    return envValue('PULSEFIT_DB_HOST', DB_HOST);
+}
+
+function databasePort(): int
+{
+    return (int) envValue('PULSEFIT_DB_PORT', (string) DB_PORT);
+}
+
+function databaseName(): string
+{
+    return envValue('PULSEFIT_DB_NAME', DB_NAME);
+}
+
+function databaseUser(): string
+{
+    return envValue('PULSEFIT_DB_USER', DB_USER);
+}
+
+function databasePassword(): string
+{
+    return envValue('PULSEFIT_DB_PASS', DB_PASS);
+}
+
 function ensureDatabase(): void
 {
-    $pdo = createPdoConnection();
-    $version = (int) $pdo->query('PRAGMA user_version')->fetchColumn();
-    $hasSettingsTable = (int) $pdo
-        ->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'system_settings'")
-        ->fetchColumn() > 0;
+    $pdo = createPdoConnection(null);
+    $pdo->exec(
+        'CREATE DATABASE IF NOT EXISTS `' . databaseName() . '` 
+         CHARACTER SET utf8mb4 
+         COLLATE utf8mb4_unicode_ci'
+    );
 
-    if ($version !== DB_SCHEMA_VERSION || ! $hasSettingsTable) {
+    $schemaPdo = createPdoConnection();
+    $schemaVersion = fetchSchemaVersion();
+    $currentVersion = fetchCurrentSchemaVersion($schemaPdo);
+
+    if ($currentVersion !== $schemaVersion || ! databaseTableExists($schemaPdo, 'system_settings')) {
         $sql = file_get_contents(SCHEMA_PATH);
 
         if ($sql === false) {
             throw new RuntimeException('The database SQL file could not be loaded.');
         }
 
-        $pdo->exec($sql);
+        executeSqlBatch($schemaPdo, $sql);
     }
 }
 
@@ -69,6 +114,92 @@ function db(): PDO
     }
 
     return $pdo;
+}
+
+function fetchSchemaVersion(): int
+{
+    $sql = file_get_contents(SCHEMA_PATH);
+
+    if ($sql === false) {
+        throw new RuntimeException('The database SQL file could not be loaded.');
+    }
+
+    if (! preg_match('/INSERT INTO schema_metadata \(metadata_id, schema_version\)\s+VALUES\s*\(\s*1\s*,\s*(\d+)\s*\)/i', $sql, $matches)) {
+        throw new RuntimeException('The schema version marker was not found in database/schema.sql.');
+    }
+
+    return (int) $matches[1];
+}
+
+function fetchCurrentSchemaVersion(PDO $pdo): int
+{
+    try {
+        $value = $pdo->query('SELECT schema_version FROM schema_metadata WHERE metadata_id = 1')
+            ->fetchColumn();
+    } catch (PDOException) {
+        return 0;
+    }
+
+    return $value === false ? 0 : (int) $value;
+}
+
+function databaseTableExists(PDO $pdo, string $table): bool
+{
+    $statement = $pdo->prepare(
+        'SELECT COUNT(*) 
+         FROM information_schema.tables 
+         WHERE table_schema = :schema_name
+           AND table_name = :table_name'
+    );
+    $statement->execute([
+        'schema_name' => databaseName(),
+        'table_name' => $table,
+    ]);
+
+    return (int) $statement->fetchColumn() > 0;
+}
+
+function executeSqlBatch(PDO $pdo, string $sql): void
+{
+    $statements = [];
+    $buffer = '';
+    $inSingleQuote = false;
+    $inDoubleQuote = false;
+    $length = strlen($sql);
+
+    for ($index = 0; $index < $length; $index++) {
+        $character = $sql[$index];
+        $previous = $index > 0 ? $sql[$index - 1] : '';
+
+        if ($character === "'" && $previous !== '\\' && ! $inDoubleQuote) {
+            $inSingleQuote = ! $inSingleQuote;
+        } elseif ($character === '"' && $previous !== '\\' && ! $inSingleQuote) {
+            $inDoubleQuote = ! $inDoubleQuote;
+        }
+
+        if ($character === ';' && ! $inSingleQuote && ! $inDoubleQuote) {
+            $statement = trim($buffer);
+
+            if ($statement !== '') {
+                $statements[] = $statement;
+            }
+
+            $buffer = '';
+            continue;
+        }
+
+        $buffer .= $character;
+    }
+
+    $tail = trim($buffer);
+
+    if ($tail !== '') {
+        $statements[] = $tail;
+    }
+
+    foreach ($statements as $statement) {
+        $pdo->exec($statement);
+    }
 }
 
 function fetchAllRows(string $sql, array $params = []): array
@@ -1122,7 +1253,7 @@ function createBooking(): void
          FROM memberships
          WHERE member_id = :member_id
            AND status IN ('Active', 'Pending Renewal')
-           AND date('now') BETWEEN start_date AND end_date
+           AND CURDATE() BETWEEN start_date AND end_date
          LIMIT 1",
         ['member_id' => $memberId]
     );
@@ -1336,7 +1467,7 @@ function memberOptions(): array
 {
     return fetchAllRows(
         "SELECT member_id,
-                first_name || ' ' || last_name || ' (' || status || ')' AS label
+                CONCAT(first_name, ' ', last_name, ' (', status, ')') AS label
          FROM members
          ORDER BY first_name ASC, last_name ASC"
     );
@@ -1355,7 +1486,7 @@ function trainerOptions(): array
 {
     return fetchAllRows(
         "SELECT trainer_id,
-                full_name || ' (' || status || ')' AS label
+                CONCAT(full_name, ' (', status, ')') AS label
          FROM trainers
          ORDER BY full_name ASC"
     );
@@ -1364,12 +1495,12 @@ function trainerOptions(): array
 function classOptions(bool $futureOnly = false): array
 {
     $where = $futureOnly
-        ? "WHERE datetime(class_date || ' ' || start_time) >= datetime('now')"
+        ? "WHERE TIMESTAMP(class_date, start_time) >= NOW()"
         : '';
 
     return fetchAllRows(
         "SELECT class_id,
-                title || ' - ' || class_date || ' ' || start_time AS label
+                CONCAT(title, ' - ', class_date, ' ', start_time) AS label
          FROM class_sessions
          {$where}
          ORDER BY class_date ASC, start_time ASC"
@@ -1380,7 +1511,7 @@ function membershipOptions(): array
 {
     return fetchAllRows(
         "SELECT ms.membership_id,
-                m.first_name || ' ' || m.last_name || ' - ' || mp.plan_name || ' (' || ms.status || ')' AS label
+                CONCAT(m.first_name, ' ', m.last_name, ' - ', mp.plan_name, ' (', ms.status, ')') AS label
          FROM memberships ms
          JOIN members m ON m.member_id = ms.member_id
          JOIN membership_plans mp ON mp.plan_id = ms.plan_id
@@ -1392,7 +1523,7 @@ function staffOptions(): array
 {
     return fetchAllRows(
         "SELECT staff_id,
-                full_name || ' - ' || role AS label
+                CONCAT(full_name, ' - ', role) AS label
          FROM staff_accounts
          WHERE is_active = 1
          ORDER BY full_name ASC"

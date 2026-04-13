@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-The PulseFit database was designed to support real gym operations while avoiding duplication and preserving data quality. The system uses SQLite and is fully initialised from one SQL file only:
+The PulseFit database was designed to support real gym operations while avoiding duplication and preserving data quality. The system uses MySQL/MariaDB and is fully defined in one SQL file only:
 
 - `database/schema.sql`
 
@@ -267,7 +267,7 @@ Used to calculate class occupancy and compare each class against the average uti
 SELECT *
 FROM (
     SELECT m.member_id,
-           m.first_name || ' ' || m.last_name AS member_name,
+           CONCAT(m.first_name, ' ', m.last_name) AS member_name,
            (
                SELECT COALESCE(SUM(p.amount), 0)
                FROM payments p
@@ -284,7 +284,7 @@ LIMIT 5;
 
 ```sql
 SELECT m.member_id,
-       m.first_name || ' ' || m.last_name AS member_name,
+       CONCAT(m.first_name, ' ', m.last_name) AS member_name,
        m.status
 FROM members m
 WHERE NOT EXISTS (

@@ -9,11 +9,11 @@ requireRole(pageMeta('bookings')['roles']);
 
 $members = fetchAllRows(
     "SELECT DISTINCT m.member_id,
-            m.first_name || ' ' || m.last_name || ' - active membership' AS label
+            CONCAT(m.first_name, ' ', m.last_name, ' - active membership') AS label
      FROM members m
      JOIN memberships ms ON ms.member_id = m.member_id
      WHERE ms.status IN ('Active', 'Pending Renewal')
-       AND date('now') BETWEEN ms.start_date AND ms.end_date
+       AND CURDATE() BETWEEN ms.start_date AND ms.end_date
      ORDER BY m.first_name ASC, m.last_name ASC"
 );
 
@@ -26,14 +26,14 @@ $classes = fetchAllRows(
             COUNT(b.booking_id) AS booked_places
      FROM class_sessions cs
      LEFT JOIN bookings b ON b.class_id = cs.class_id
-     WHERE datetime(cs.class_date || ' ' || cs.start_time) >= datetime('now')
-     GROUP BY cs.class_id
+     WHERE TIMESTAMP(cs.class_date, cs.start_time) >= NOW()
+     GROUP BY cs.class_id, cs.title, cs.class_date, cs.start_time, cs.capacity
      ORDER BY cs.class_date ASC, cs.start_time ASC"
 );
 
 $bookingRows = fetchAllRows(
     "SELECT b.booking_id,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             cs.title,
             cs.class_date,
             cs.start_time,

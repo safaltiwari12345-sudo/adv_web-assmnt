@@ -20,7 +20,7 @@ $paymentRows = fetchAllRows(
             p.due_date,
             p.status,
             COALESCE(p.notes, '') AS notes,
-            m.first_name || ' ' || m.last_name AS member_name
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name
      FROM payments p
      JOIN members m ON m.member_id = p.member_id
      ORDER BY p.payment_date DESC, p.payment_id DESC"
@@ -31,7 +31,7 @@ $summary = [
         "SELECT COALESCE(SUM(amount), 0)
          FROM payments
          WHERE status = 'Completed'
-           AND strftime('%Y-%m', payment_date) = strftime('%Y-%m', 'now')"
+           AND DATE_FORMAT(payment_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')"
     ) ?? 0),
     'pending_total' => (float) (fetchValue(
         "SELECT COALESCE(SUM(amount), 0)
@@ -42,7 +42,7 @@ $summary = [
         "SELECT COUNT(*)
          FROM payments
          WHERE status = 'Pending'
-           AND date(due_date) < date('now')"
+           AND due_date < CURDATE()"
     ) ?? 0),
 ];
 
@@ -50,11 +50,11 @@ $overdueRows = fetchAllRows(
     "SELECT p.invoice_number,
             p.due_date,
             p.amount,
-            m.first_name || ' ' || m.last_name AS member_name
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name
      FROM payments p
      JOIN members m ON m.member_id = p.member_id
      WHERE p.status = 'Pending'
-       AND date(p.due_date) < date('now')
+       AND p.due_date < CURDATE()
      ORDER BY p.due_date ASC"
 );
 

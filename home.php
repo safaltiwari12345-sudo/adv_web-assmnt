@@ -12,18 +12,18 @@ $stats = [
         "SELECT COUNT(*)
          FROM memberships
          WHERE status IN ('Active', 'Pending Renewal')
-           AND date('now') BETWEEN start_date AND end_date"
+           AND CURDATE() BETWEEN start_date AND end_date"
     ) ?? 0),
     'upcoming_classes' => (int) (fetchValue(
         "SELECT COUNT(*)
          FROM class_sessions
-         WHERE datetime(class_date || ' ' || start_time) >= datetime('now')"
+         WHERE TIMESTAMP(class_date, start_time) >= NOW()"
     ) ?? 0),
     'monthly_income' => (float) (fetchValue(
         "SELECT COALESCE(SUM(amount), 0)
          FROM payments
          WHERE status = 'Completed'
-           AND strftime('%Y-%m', payment_date) = strftime('%Y-%m', 'now')"
+           AND DATE_FORMAT(payment_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')"
     ) ?? 0),
 ];
 
@@ -38,7 +38,7 @@ $featuredClasses = fetchAllRows(
             t.full_name AS trainer_name
      FROM class_sessions cs
      JOIN trainers t ON t.trainer_id = cs.trainer_id
-     WHERE datetime(cs.class_date || ' ' || cs.start_time) >= datetime('now')
+     WHERE TIMESTAMP(cs.class_date, cs.start_time) >= NOW()
      ORDER BY cs.class_date ASC, cs.start_time ASC
      LIMIT 4"
 );
@@ -52,7 +52,7 @@ renderHeader('home', [
     'hero_image' => 'assets/images/hero-gym.svg',
     'hero_chips' => [
         'Multi-page PHP application',
-        'SQLite database with one SQL file',
+        'MySQL database with one SQL file',
         'Admin, manager, and front desk roles',
     ],
 ]);

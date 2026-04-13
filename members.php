@@ -43,7 +43,7 @@ $members = fetchAllRows(
         OR m.last_name LIKE :term
         OR m.email LIKE :term
         OR m.phone LIKE :term
-     ORDER BY m.join_date DESC, m.last_name ASC",
+         ORDER BY m.join_date DESC, m.last_name ASC",
     [
         'search' => $search,
         'term' => '%' . $search . '%',

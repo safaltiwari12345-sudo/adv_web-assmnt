@@ -11,7 +11,7 @@ $topSpenders = fetchAllRows(
     "SELECT *
      FROM (
          SELECT m.member_id,
-                m.first_name || ' ' || m.last_name AS member_name,
+                CONCAT(m.first_name, ' ', m.last_name) AS member_name,
                 (
                     SELECT COALESCE(SUM(p.amount), 0)
                     FROM payments p
@@ -26,7 +26,7 @@ $topSpenders = fetchAllRows(
 
 $membersWithoutBookings = fetchAllRows(
     "SELECT m.member_id,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             m.status
      FROM members m
      WHERE NOT EXISTS (
@@ -49,7 +49,7 @@ $popularClasses = fetchAllRows(
          FROM class_sessions cs
          JOIN trainers t ON t.trainer_id = cs.trainer_id
          LEFT JOIN bookings b ON b.class_id = cs.class_id
-         GROUP BY cs.class_id
+         GROUP BY cs.class_id, cs.title, cs.class_date, cs.capacity, t.full_name
      )
      SELECT *
      FROM class_utilisation
@@ -61,14 +61,14 @@ $popularClasses = fetchAllRows(
 );
 
 $renewalsDue = fetchAllRows(
-    "SELECT m.first_name || ' ' || m.last_name AS member_name,
+    "SELECT CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             mp.plan_name,
             ms.end_date
      FROM memberships ms
      JOIN members m ON m.member_id = ms.member_id
      JOIN membership_plans mp ON mp.plan_id = ms.plan_id
      WHERE ms.status IN ('Active', 'Pending Renewal')
-       AND date(ms.end_date) BETWEEN date('now') AND date('now', '+21 day')
+       AND ms.end_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 21 DAY)
      ORDER BY ms.end_date ASC"
 );
 
@@ -77,7 +77,7 @@ $planMixRows = fetchAllRows(
             COUNT(ms.membership_id) AS total
      FROM membership_plans mp
      LEFT JOIN memberships ms ON ms.plan_id = mp.plan_id
-     GROUP BY mp.plan_id
+     GROUP BY mp.plan_id, mp.plan_name
      ORDER BY total DESC, mp.plan_name ASC"
 );
 $planMix = array_map(

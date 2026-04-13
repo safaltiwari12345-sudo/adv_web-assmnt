@@ -24,7 +24,17 @@ $classes = fetchAllRows(
      FROM class_sessions cs
      JOIN trainers t ON t.trainer_id = cs.trainer_id
      LEFT JOIN bookings b ON b.class_id = cs.class_id
-     GROUP BY cs.class_id
+     GROUP BY cs.class_id,
+              cs.title,
+              cs.class_date,
+              cs.start_time,
+              cs.duration_minutes,
+              cs.room_name,
+              cs.capacity,
+              cs.level,
+              cs.image_url,
+              cs.description,
+              t.full_name
      ORDER BY cs.class_date ASC, cs.start_time ASC"
 );
 

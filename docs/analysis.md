@@ -54,7 +54,7 @@ The solution demonstrates HTML5, CSS3, JavaScript, PHP, data modelling, normalis
 - **Maintainability:** The codebase should be structured and documented for future updates.
 - **Reliability:** Database rules should reduce invalid or duplicated data.
 - **Performance:** The app should load quickly without external dependencies.
-- **Portability:** The project should run on a standard PHP installation using SQLite.
+- **Portability:** The project should run on a standard PHP installation using MySQL or MariaDB, such as XAMPP.
 
 ## 6. Business rules
 
@@ -130,7 +130,7 @@ This iterative approach suits a student project because it shows traceability fr
 
 - The project includes a limited public sign-up page but the full operational system is still staff-controlled.
 - Authentication and role-based permissions are included to make the system more realistic and professional.
-- SQLite is acceptable for the project because it demonstrates SQL and relational design without requiring external server setup.
+- MySQL or MariaDB is appropriate for the project because it matches common classroom tools such as XAMPP and phpMyAdmin while still demonstrating relational design and SQL.
 - Payment data represents recording of transactions, not live integration with a payment gateway.
 
 ## 11. Success criteria

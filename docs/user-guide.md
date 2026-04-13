@@ -8,27 +8,49 @@ This guide explains how to run and demonstrate the PulseFit Gym Management Syste
 
 Before starting, make sure you have:
 
-- PHP installed on your computer
+- XAMPP installed on your computer
 - a web browser such as Chrome, Edge, or Firefox
 - the project files downloaded or cloned
 
 ## 3. How to run the system
 
-Open a terminal in the project folder and run:
+### XAMPP method
 
-```bash
-php -S 127.0.0.1:8000 -t /workspace
-```
-
-Then open this address in your browser:
+1. Copy the project folder into:
 
 ```text
-http://127.0.0.1:8000
+C:\xampp\htdocs\adv_web-assmnt
+```
+
+2. Open the **XAMPP Control Panel**.
+3. Start **Apache** and **MySQL**.
+4. Open **phpMyAdmin**:
+
+```text
+http://localhost/phpmyadmin
+```
+
+5. Create a database named:
+
+```text
+pulsefit_gym
+```
+
+6. Import:
+
+```text
+database/schema.sql
+```
+
+7. Open the website:
+
+```text
+http://localhost/adv_web-assmnt/
 ```
 
 ### What happens on first run?
 
-The application automatically creates the SQLite database file in the `data/` folder and loads all tables and sample data from `database/schema.sql`. You do not need to import SQL manually.
+If you imported `database/schema.sql` into MySQL/phpMyAdmin, all tables and sample data will already be ready. The application will then use the configured MySQL connection in `includes/bootstrap.php`.
 
 ## 4. Default staff login
 
@@ -215,13 +237,15 @@ These reports support better retention, pricing, scheduling, and financial decis
 
 ### The page does not open
 
-- make sure the PHP server command is still running
-- check that you opened `http://127.0.0.1:8000`
+- make sure Apache is running in XAMPP
+- check that you opened `http://localhost/adv_web-assmnt/`
 
 ### The database is not created
 
-- confirm the `data/` folder exists and is writable
-- restart the PHP server
+- make sure MySQL is running in XAMPP
+- make sure the database `pulsefit_gym` exists
+- make sure you imported `database/schema.sql`
+- if your MySQL username/password is different, update `DB_USER` and `DB_PASS` in `includes/bootstrap.php`
 
 ### A booking cannot be added
 

@@ -18,7 +18,7 @@ $trainers = fetchAllRows(
             COUNT(cs.class_id) AS total_classes
      FROM trainers t
      LEFT JOIN class_sessions cs ON cs.trainer_id = t.trainer_id
-     GROUP BY t.trainer_id
+     GROUP BY t.trainer_id, t.full_name, t.specialty, t.email, t.phone, t.profile_image, t.status
      ORDER BY t.full_name ASC"
 );
 

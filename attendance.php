@@ -15,7 +15,7 @@ $attendanceRows = fetchAllRows(
             a.attendance_type,
             a.status,
             COALESCE(a.notes, '') AS notes,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             COALESCE(cs.title, 'Gym Floor Visit') AS class_name,
             COALESCE(s.full_name, 'System') AS staff_name
      FROM attendance_records a

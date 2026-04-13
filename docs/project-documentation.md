@@ -112,7 +112,7 @@ This shows good application of agile thinking because the system grows through v
 ## 8. Resources used
 
 - PHP with PDO for application logic and database access
-- SQLite for relational data storage
+- MySQL / MariaDB for relational data storage
 - HTML5 and CSS3 for structure and presentation
 - Vanilla JavaScript for interaction and data visualisation
 - Draw.io-compatible ERD file for data modelling artefact
@@ -126,7 +126,7 @@ This shows good application of agile thinking because the system grows through v
 | Invalid bookings | Overbooked or unauthorised classes | Validate membership status, class date, and capacity before insert |
 | Incorrect access level | Staff can access wrong page | Use role checks in shared PHP logic and page-level protection |
 | Incomplete documentation | Lower assessment quality | Produce separate analysis, project, product, and user docs |
-| Setup complexity | Difficult demonstration | Use SQLite and automatic database bootstrap from one SQL file |
+| Setup complexity | Difficult demonstration | Use one MySQL SQL file and documented XAMPP/phpMyAdmin setup |
 | Inconsistent coding style | Reduced cohesion | Use shared layout, common helper functions, and consistent naming |
 
 ## 10. Quality strategy

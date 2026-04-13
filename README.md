@@ -25,7 +25,7 @@ PulseFit is a complete multi-page gym management website built for an ICT313-sty
 
 - **Frontend:** HTML5, CSS3, JavaScript
 - **Backend:** PHP
-- **Database:** SQLite
+- **Database:** MySQL / MariaDB
 - **Version control:** Git / GitHub
 
 ## Project structure
@@ -70,19 +70,51 @@ PulseFit is a complete multi-page gym management website built for an ICT313-sty
 └── README.md
 ```
 
-## How to run
+## How to run with XAMPP
 
-Make sure PHP is installed, then open a terminal in the project folder and run:
-
-```bash
-php -S 127.0.0.1:8000 -t /workspace
-```
-
-Open this in your browser:
+1. Install **XAMPP**.
+2. Copy the project folder into:
 
 ```text
-http://127.0.0.1:8000
+C:\xampp\htdocs\adv_web-assmnt
 ```
+
+3. Start **Apache** and **MySQL** from the XAMPP control panel.
+4. Open **phpMyAdmin**:
+
+```text
+http://localhost/phpmyadmin
+```
+
+5. Create a database named:
+
+```text
+pulsefit_gym
+```
+
+6. Import this file into that database:
+
+```text
+database/schema.sql
+```
+
+7. Open the website:
+
+```text
+http://localhost/adv_web-assmnt/
+```
+
+If your MySQL username or password is different, update these values in:
+
+```text
+includes/bootstrap.php
+```
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASS`
 
 ## Database
 
@@ -90,15 +122,16 @@ All SQL is stored in one file only:
 
 - `database/schema.sql`
 
-This single SQL file contains:
+This single MySQL file contains:
 
 - table creation
 - constraints
 - indexes
 - sample data
 - seeded staff accounts
+- database creation statement
 
-On first run, the application automatically creates the SQLite database file in `data/gym-management.sqlite`.
+It is ready to import directly into MySQL or phpMyAdmin.
 
 ## Default staff login
 

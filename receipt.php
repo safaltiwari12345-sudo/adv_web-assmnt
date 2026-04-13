@@ -25,7 +25,7 @@ $payment = fetchRow(
             p.receipt_number,
             p.invoice_number,
             COALESCE(p.notes, '') AS notes,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             m.email AS member_email,
             m.phone AS member_phone,
             COALESCE(mp.plan_name, 'General payment') AS plan_name

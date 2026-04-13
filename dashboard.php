@@ -13,36 +13,40 @@ $stats = [
         "SELECT COUNT(*)
          FROM memberships
          WHERE status IN ('Active', 'Pending Renewal')
-           AND date('now') BETWEEN start_date AND end_date"
+           AND CURDATE() BETWEEN start_date AND end_date"
     ) ?? 0),
     'upcoming_classes' => (int) (fetchValue(
         "SELECT COUNT(*)
          FROM class_sessions
-         WHERE datetime(class_date || ' ' || start_time) >= datetime('now')"
+         WHERE TIMESTAMP(class_date, start_time) >= NOW()"
     ) ?? 0),
     'overdue_payments' => (int) (fetchValue(
         "SELECT COUNT(*)
          FROM payments
          WHERE status = 'Pending'
-           AND date(due_date) < date('now')"
+           AND due_date < CURDATE()"
     ) ?? 0),
     'monthly_income' => (float) (fetchValue(
         "SELECT COALESCE(SUM(amount), 0)
          FROM payments
          WHERE status = 'Completed'
-           AND strftime('%Y-%m', payment_date) = strftime('%Y-%m', 'now')"
+           AND DATE_FORMAT(payment_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')"
     ) ?? 0),
 ];
 
 $revenueTrendRows = fetchAllRows(
-    "SELECT strftime('%Y-%m', payment_date) AS month_key,
-            strftime('%m/%Y', payment_date) AS month_label,
-            ROUND(SUM(amount), 2) AS total
-     FROM payments
-     WHERE status = 'Completed'
-     GROUP BY month_key, month_label
-     ORDER BY month_key ASC
-     LIMIT 6"
+    "SELECT month_key, month_label, total
+     FROM (
+         SELECT DATE_FORMAT(payment_date, '%Y-%m') AS month_key,
+                DATE_FORMAT(payment_date, '%m/%Y') AS month_label,
+                ROUND(SUM(amount), 2) AS total
+         FROM payments
+         WHERE status = 'Completed'
+         GROUP BY DATE_FORMAT(payment_date, '%Y-%m'), DATE_FORMAT(payment_date, '%m/%Y')
+         ORDER BY month_key DESC
+         LIMIT 6
+     ) monthly_revenue
+     ORDER BY month_key ASC"
 );
 $revenueTrend = array_map(
     static fn (array $row): array => [
@@ -57,7 +61,7 @@ $occupancyRows = fetchAllRows(
             ROUND(COUNT(b.booking_id) * 100.0 / cs.capacity, 1) AS total
      FROM class_sessions cs
      LEFT JOIN bookings b ON b.class_id = cs.class_id
-     GROUP BY cs.class_id
+     GROUP BY cs.class_id, cs.title, cs.capacity, cs.class_date
      ORDER BY total DESC, cs.class_date ASC
      LIMIT 5"
 );
@@ -79,8 +83,8 @@ $upcomingClasses = fetchAllRows(
      FROM class_sessions cs
      JOIN trainers t ON t.trainer_id = cs.trainer_id
      LEFT JOIN bookings b ON b.class_id = cs.class_id
-     WHERE datetime(cs.class_date || ' ' || cs.start_time) >= datetime('now')
-     GROUP BY cs.class_id
+     WHERE TIMESTAMP(cs.class_date, cs.start_time) >= NOW()
+     GROUP BY cs.class_id, cs.title, cs.class_date, cs.start_time, cs.capacity, t.full_name
      ORDER BY cs.class_date ASC, cs.start_time ASC
      LIMIT 5"
 );
@@ -90,11 +94,11 @@ $overdueRows = fetchAllRows(
             p.invoice_number,
             p.due_date,
             p.amount,
-            m.first_name || ' ' || m.last_name AS member_name
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name
      FROM payments p
      JOIN members m ON m.member_id = p.member_id
      WHERE p.status = 'Pending'
-       AND date(p.due_date) < date('now')
+       AND p.due_date < CURDATE()
      ORDER BY p.due_date ASC"
 );
 
@@ -102,7 +106,7 @@ $recentAttendance = fetchAllRows(
     "SELECT a.attendance_date,
             a.attendance_type,
             a.status,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             COALESCE(cs.title, 'Gym Floor Visit') AS session_name
      FROM attendance_records a
      JOIN members m ON m.member_id = a.member_id

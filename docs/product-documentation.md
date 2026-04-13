@@ -2,7 +2,7 @@
 
 ## 1. Technical overview
 
-PulseFit Gym Management System is a lightweight PHP web application backed by SQLite. It is intentionally designed without external frameworks so the core web technologies required by the assessment remain visible and easy to explain.
+PulseFit Gym Management System is a lightweight PHP web application backed by MySQL/MariaDB. It is intentionally designed without external frameworks so the core web technologies required by the assessment remain visible and easy to explain.
 
 ### Technology stack
 
@@ -10,7 +10,7 @@ PulseFit Gym Management System is a lightweight PHP web application backed by SQ
 - **CSS3** for layout, responsiveness, and visual design
 - **JavaScript** for interactive navigation, filtering, and charts
 - **PHP** for server-side logic, form handling, validation, and SQL execution
-- **SQLite** for the relational database
+- **MySQL / MariaDB** for the relational database
 
 ## 2. Application architecture
 
@@ -80,17 +80,17 @@ The project uses a simple modular structure rather than a full MVC framework. Th
 
 ## 4. Key design decisions
 
-### Why SQLite?
+### Why MySQL / MariaDB?
 
-SQLite was chosen because:
+MySQL-compatible SQL was chosen because:
 
-- it still demonstrates real SQL and relational design
-- it requires no separate database server
-- it makes the project easy to run in classroom or marking environments
+- it aligns well with XAMPP and phpMyAdmin, which are common in student environments
+- it still demonstrates real SQL, relational design, and normalisation clearly
+- it makes the project easier to show to markers who expect a MySQL-based submission
 
-### Why automatic database bootstrapping from one SQL file?
+### Why one SQL file?
 
-When the application starts, it checks whether the database file exists and whether the schema version matches the expected value. If not, it automatically runs the single SQL file in `database/schema.sql`. This decision improves usability and reduces setup errors during demonstrations.
+The full database is stored in one SQL file: `database/schema.sql`. That file contains database creation, tables, constraints, indexes, and sample data. This keeps the submission easier to assess and easier to import through phpMyAdmin.
 
 ### Why separate plans from memberships?
 
@@ -221,4 +221,4 @@ If the system needs to be extended later, a developer should:
 
 ## 10. Conclusion
 
-The product architecture is intentionally simple, readable, and cohesive. This makes the project suitable for teaching, assessment, and future extension while still demonstrating competent full-stack web development skills.
+The product architecture is intentionally simple, readable, and cohesive. This makes the project suitable for teaching, assessment, and future extension while still demonstrating competent full-stack web development skills with a MySQL-backed implementation that fits XAMPP well.

@@ -11,7 +11,7 @@ $plans = membershipPlanOptions();
 $members = memberOptions();
 $membershipRows = fetchAllRows(
     "SELECT ms.membership_id,
-            m.first_name || ' ' || m.last_name AS member_name,
+            CONCAT(m.first_name, ' ', m.last_name) AS member_name,
             mp.plan_name,
             mp.price,
             ms.start_date,

@@ -91,7 +91,7 @@ function renderHeader(string $slug, array $options = []): void
                             $chips = $heroChips !== []
                                 ? $heroChips
                                 : [
-                                    'PHP + SQLite',
+                                    'PHP + MySQL',
                                     'HTML5 / CSS3 / JavaScript',
                                     'Normalised database design',
                                 ];
