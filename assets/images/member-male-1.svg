@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title>Male member avatar</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="48" fill="url(#bg)"/>
+  <circle cx="200" cy="145" r="74" fill="#f9d9b5"/>
+  <path d="M130 120c20-54 118-54 140 8 8 22-6 44-6 44h-128s-17-23-6-52Z" fill="#101828"/>
+  <path d="M92 354c10-76 64-116 108-116s98 40 108 116H92Z" fill="#0f172a" opacity=".8"/>
+  <path d="M116 356c18-62 49-94 84-94s66 32 84 94H116Z" fill="#e5e7eb"/>
+</svg>

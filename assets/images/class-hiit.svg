@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">HIIT class illustration</title>
+  <desc id="desc">Stylised high intensity interval training banner with bright neon tones.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)" />
+  <circle cx="140" cy="120" r="70" fill="#fb7185" opacity="0.14" />
+  <circle cx="670" cy="150" r="110" fill="#f59e0b" opacity="0.12" />
+  <rect x="92" y="82" width="616" height="356" rx="34" fill="#0b1226" stroke="#ffffff" stroke-opacity="0.14" />
+  <path d="M225 360c30-86 57-120 92-120 24 0 37 14 47 32 12-58 39-91 78-91 51 0 86 58 114 179" fill="none" stroke="url(#accent)" stroke-width="20" stroke-linecap="round" />
+  <circle cx="230" cy="356" r="18" fill="#f59e0b" />
+  <circle cx="364" cy="270" r="18" fill="#f97316" />
+  <circle cx="508" cy="214" r="18" fill="#fb7185" />
+  <circle cx="623" cy="356" r="18" fill="#f59e0b" />
+  <text x="120" y="168" fill="#f8fafc" font-size="42" font-family="Arial, sans-serif" font-weight="700">HIIT Circuit</text>
+  <text x="120" y="216" fill="#cbd5e1" font-size="24" font-family="Arial, sans-serif">Cardio, conditioning, and explosive intervals</text>
+  <g fill="#f8fafc" font-family="Arial, sans-serif" font-size="22">
+    <text x="120" y="412">Fast paced</text>
+    <text x="318" y="412">Sweat focused</text>
+    <text x="532" y="412">Coach led</text>
+  </g>
+</svg>

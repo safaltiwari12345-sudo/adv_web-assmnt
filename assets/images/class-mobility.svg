@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Recovery Mobility Class Illustration</title>
+  <desc id="desc">A calm illustration representing mobility and stretching practice.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="160" cy="95" r="58" fill="#67e8f9" opacity="0.9"/>
+  <path d="M215 292c26-58 66-88 120-88s97 27 131 79" fill="none" stroke="#ecfeff" stroke-width="20" stroke-linecap="round"/>
+  <path d="M225 205c36 0 70 14 102 41" fill="none" stroke="#a5f3fc" stroke-width="18" stroke-linecap="round"/>
+  <text x="300" y="354" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#ecfeff" font-weight="700">Recovery Mobility</text>
+</svg>

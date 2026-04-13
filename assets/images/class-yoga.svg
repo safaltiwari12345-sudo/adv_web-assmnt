@@ -1,0 +1,10 @@
+<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="520" rx="40" fill="#0F172A"/>
+  <rect x="70" y="90" width="760" height="340" rx="28" fill="#1E293B"/>
+  <circle cx="450" cy="165" r="56" fill="#FDE68A"/>
+  <path d="M365 314C365 267.056 403.056 229 450 229C496.944 229 535 267.056 535 314V332H365V314Z" fill="#A78BFA"/>
+  <path d="M280 318C280 304.745 290.745 294 304 294H596C609.255 294 620 304.745 620 318V328H280V318Z" fill="#34D399"/>
+  <path d="M170 348H730" stroke="#E2E8F0" stroke-width="20" stroke-linecap="round"/>
+  <text x="80" y="470" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="42" font-weight="700">Evening Flow Yoga</text>
+  <text x="80" y="506" fill="#94A3B8" font-family="Arial, sans-serif" font-size="24">Mobility, breathwork, and recovery focus</text>
+</svg>

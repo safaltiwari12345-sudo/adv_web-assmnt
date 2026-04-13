@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title desc">
+  <title id="title">Female member portrait</title>
+  <desc id="desc">Illustrated gym member portrait used as a profile image.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" rx="56" fill="url(#bg)"/>
+  <circle cx="240" cy="170" r="86" fill="#f8d8c8"/>
+  <path d="M148 152c10-62 54-100 100-100 48 0 86 32 94 90-14-10-28-16-44-18-18 26-54 42-112 44-10 0-24-6-38-16z" fill="#1f2937"/>
+  <path d="M132 382c18-72 70-108 108-108 42 0 92 32 108 108" fill="#f59e0b"/>
+  <path d="M178 304c20 16 40 24 62 24 22 0 42-8 62-24v30c-18 18-38 26-62 26s-44-8-62-26z" fill="#f8d8c8"/>
+</svg>
